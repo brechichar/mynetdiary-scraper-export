@@ -1,0 +1,28 @@
+# Downloaded health data — never commit personal data
+data/raw/*.csv
+data/raw/*.xls
+data/raw/*.xlsx
+data/processed/
+
+# Secrets and environment
+.env
+.env.*
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+*.egg-info/
+dist/
+build/
+
+# uv
+.python-version
+
+# macOS
+.DS_Store
+
+# IDE / Claude Code
+.claude/
