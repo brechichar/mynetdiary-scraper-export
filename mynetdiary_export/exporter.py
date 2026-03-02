@@ -1,4 +1,4 @@
-"""Playwright automation for MyNetDiary CSV export.
+"""Playwright automation for MyNetDiary Excel export.
 
 Run via pyproject.toml script entry:
     uv run export-health --years 2026 --verbose
@@ -54,11 +54,11 @@ class DownloadFailedError(Exception):
 # ---------------------------------------------------------------------------
 
 class MyNetDiaryExporter:
-    """Automates MyNetDiary login and annual CSV export via Playwright.
+    """Automates MyNetDiary login and annual Excel export via Playwright.
 
     Args:
         headless: Run browser without a visible window. Default True.
-        output_dir: Directory to save downloaded CSVs. Defaults to data/raw/.
+        output_dir: Directory to save downloaded XLS files. Defaults to data/raw/.
         slow_mo: Milliseconds to slow each Playwright action (useful for debugging).
     """
 
@@ -77,7 +77,7 @@ class MyNetDiaryExporter:
     # ------------------------------------------------------------------
 
     def run(self, years: list[int]) -> list[Path]:
-        """Export CSVs for each requested year.
+        """Export XLS files for each requested year.
 
         On CaptchaDetectedError in headless mode, automatically retries
         with a headed (visible) browser so you can solve the challenge.
@@ -86,7 +86,7 @@ class MyNetDiaryExporter:
             years: List of calendar years to export (e.g. [2024, 2025, 2026]).
 
         Returns:
-            List of Paths to downloaded CSV files.
+            List of Paths to downloaded XLS files.
         """
         try:
             username, password = get_credentials()
@@ -230,7 +230,7 @@ class MyNetDiaryExporter:
     # ------------------------------------------------------------------
 
     def _download_year(self, page: Page, year: int) -> Path:
-        """Navigate directly to the export URL for a given year and save the CSV.
+        """Navigate directly to the export URL for a given year and save the XLS file.
 
         MyNetDiary encodes the year in the export URL directly:
             /exportData.do?year={year}
@@ -241,7 +241,7 @@ class MyNetDiaryExporter:
             year: Calendar year to export.
 
         Returns:
-            Path to the saved CSV file.
+            Path to the saved XLS file.
         """
         export_url = f"https://www.mynetdiary.com/exportData.do?year={year}"
         output_path = self.output_dir / build_output_filename(year)
@@ -306,7 +306,7 @@ Examples:
         type=Path,
         default=None,
         metavar="DIR",
-        help="Directory for downloaded CSVs (default: data/raw/).",
+        help="Directory for downloaded XLS files (default: data/raw/).",
     )
     parser.add_argument(
         "--slow-mo",

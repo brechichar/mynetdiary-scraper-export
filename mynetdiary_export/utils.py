@@ -18,9 +18,9 @@ def get_raw_data_dir() -> Path:
 
 
 def build_output_filename(year: int) -> str:
-    """Build the output filename for a downloaded CSV.
+    """Build the output filename for a downloaded XLS file.
 
-    Format: mynetdiary_{year}_downloaded_{YYYYMMDD}_{HHMMSS}.csv
+    Format: mynetdiary_{year}_downloaded_{YYYYMMDD}_{HHMMSS}.xls
 
     Args:
         year: The data year being exported.
@@ -29,7 +29,7 @@ def build_output_filename(year: int) -> str:
         Filename string (not a full path).
     """
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    return f"mynetdiary_{year}_downloaded_{timestamp}.csv"
+    return f"mynetdiary_{year}_downloaded_{timestamp}.xls"
 
 
 def setup_logging(verbose: bool = False) -> None:
