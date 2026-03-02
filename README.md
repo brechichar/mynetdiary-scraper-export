@@ -137,12 +137,12 @@ options:
 Files are saved to `data/raw/` (excluded from git) with the format:
 
 ```
-mynetdiary_{year}_downloaded_{YYYYMMDD}_{HHMMSS}.csv
+mynetdiary_{year}_downloaded_{YYYYMMDD}_{HHMMSS}.xls
 ```
 
-Example: `mynetdiary_2026_downloaded_20260301_183919.csv`
+Example: `mynetdiary_2026_downloaded_20260301_183919.xls`
 
-> **File format note:** Despite the `.csv` extension, MyNetDiary exports data as an **Excel `.xls` file** (OLE2 format). If you are processing with pandas, use `pd.read_excel()` rather than `pd.read_csv()`. The file contains multiple sheets: Food, Exercise, Measurements, Trackers, Water Glasses, Notes, and Vitamins.
+> **File format note:** MyNetDiary exports data as an **Excel `.xls` file** (OLE2 format). If you are processing with pandas, use `pd.read_excel()` rather than `pd.read_csv()`. The file contains multiple sheets: Food, Exercise, Measurements, Trackers, Water Glasses, Notes, and Vitamins.
 
 ---
 
@@ -214,7 +214,7 @@ mynetdiary-scraper-export/
 │   └── inspect_selectors.py        # Headed browser selector discovery/debug tool
 └── data/
     └── raw/
-        └── .gitkeep                # Directory tracked; CSVs excluded via .gitignore
+        └── .gitkeep                # Directory tracked; XLS files excluded via .gitignore
 ```
 
 ---
@@ -243,7 +243,7 @@ mynetdiary-scraper-export/
          Navigate to exportData.do?year={year}
          via window.location.href (JS trigger)
          Intercept download with expect_download()
-         Save as data/raw/mynetdiary_{year}_downloaded_{ts}.csv
+         Save as data/raw/mynetdiary_{year}_downloaded_{ts}.xls
                    │
                    ▼
        Close browser, print file list
@@ -269,8 +269,8 @@ MyNetDiary may have changed the export URL or page structure. Run `scripts/inspe
 ### "Download is starting" error
 This is a Playwright quirk when `page.goto()` hits a download URL directly. The code works around this using `page.evaluate("window.location.href = ...")` — if you see this error, ensure you're on the latest version of this repo.
 
-### File opens as garbled text in Excel / Numbers
-The file is `.xls` (Excel) format with a `.csv` extension — this is how MyNetDiary packages the export. Open it directly in Excel, Numbers, or with `pd.read_excel()` in Python.
+### File opens as garbled text in a text editor
+The downloaded file is an Excel `.xls` file (OLE2 format), not plain text. Open it in Excel, Numbers, or use `pd.read_excel()` in Python — do not use a CSV reader or text editor.
 
 ---
 
